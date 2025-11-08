@@ -1,0 +1,100 @@
+/* **************  TEMA GLOBAL  ************** */
+:root{
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --text: #0f1222;
+  --muted: #6b7280;
+  --border: #e6eaf1;
+  --shadow: 0 12px 30px rgba(15,18,34,.06);
+
+  --brand: #2563eb; /* azul principal */
+  --brand-2: #1e40af; /* azul oscuro */
+  --success: #22c55e;
+  --danger: #ef4444;
+
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+
+  --nav-h: 60px;
+  --sb-w: 260px;
+}
+
+*{ box-sizing: border-box }
+html, body, #root{ height:100% }
+body{ font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); }
+
+/* **************  NAVBAR  ************** */
+.navbar{ background: var(--surface) !important; height: var(--nav-h); box-shadow: var(--shadow); }
+.navbar .navbar-brand{ letter-spacing:.2px }
+.navbar .btn-outline-dark{ border-radius: 12px; }
+.navbar .btn-outline-dark:hover{ background:#111; color:#fff }
+
+/* **************  SIDEBAR  ************** */
+.app-shell{ padding-left: var(--sb-w); }
+.sidebar{
+  position: fixed; top: var(--nav-h); left:0; bottom:0; width: var(--sb-w);
+  background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
+  color: #e5e7eb;
+  border-right: 1px solid #0b1220;
+  box-shadow: var(--shadow); overflow-y:auto; z-index:101;
+}
+.sidebar .surface{ background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); color:#fff }
+.sidebar .sb-avatar{ border:2px solid rgba(255,255,255,.2) }
+.sidebar .sb-avatar-btn{ background:#0ea5e9; border:0 }
+.sidebar .nav-link{
+  color:#cbd5e1; border-radius: 12px; padding:.7rem .9rem; display:flex; align-items:center; gap:.6rem;
+}
+.sidebar .nav-link:hover, .sidebar .nav-link.active{
+  background: rgba(255,255,255,.08); color:#fff; font-weight:600;
+}
+
+/* **************  MAIN WRAP  ************** */
+.main-wrap{ min-height: calc(100vh - var(--nav-h)) }
+
+/* **************  TARJETAS  ************** */
+.card, .surface{
+  background: var(--surface); border:1px solid var(--border);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow);
+}
+.card-lesson{ transition: transform .12s ease, box-shadow .12s ease }
+.card-lesson:hover{ transform: translateY(-2px); box-shadow: 0 18px 40px rgba(15,18,34,.1) }
+
+/* **************  BOTONES/INPUTS  ************** */
+.btn-primary{ background:var(--brand) !important; border-color:var(--brand) !important }
+.btn-primary:hover{ background:var(--brand-2) !important; border-color:var(--brand-2) !important }
+.btn-outline-dark{ border-color:#222 !important; color:#222 !important }
+.btn-outline-dark:hover{ background:#222 !important; color:#fff !important }
+.form-control, .form-select, textarea{ border-radius:12px !important; border:1px solid var(--border) !important }
+.form-control:focus, .form-select:focus{ box-shadow: 0 0 0 .2rem rgba(37,99,235,.15) }
+
+/* **************  WIDGETS DASHBOARD  ************** */
+.metric{
+  padding: 1rem; border-radius: var(--radius-lg); background: var(--surface);
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.metric .kpi{ font-weight:700; font-size:1.4rem }
+.metric .kpi-sub{ color:var(--muted); font-size:.8rem }
+
+/* “gráficos” placeholder sin librerías */
+.chart-box{ height: 230px; background: linear-gradient(180deg,#fff,#f3f6fb); border:1px solid var(--border); border-radius: var(--radius-lg); position: relative; overflow: hidden; }
+.chart-spark{
+  position:absolute; inset: 20px 20px 20px 20px; border-left:2px solid #dbe2ee; border-bottom:2px solid #dbe2ee;
+  background: linear-gradient(180deg, rgba(37,99,235,.08), rgba(37,99,235,.02));
+}
+.chart-spark::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:2px; background: #2563eb; width:80%; transform: translateX(10%); box-shadow: 0 0 0 3px rgba(37,99,235,.25); }
+
+/* panel derecho (feed) */
+.aside-feed .item{ background:#fff; border:1px solid var(--border); border-radius:14px; padding:.75rem; }
+
+/* EXAM overlay (se conserva) */
+.exam-overlay{ position: fixed; inset:0; background:var(--bg); z-index:2000; overflow:auto }
+.exam-header{ position: sticky; top:0; z-index:2001; background:var(--surface); border-bottom:1px solid var(--border); box-shadow:var(--shadow); padding:.75rem 0 }
+.exam-body{ padding-top:1rem; padding-bottom:2rem }
+
+/* Responsive */
+@media (max-width: 991.98px){
+  .sidebar{ position: static; width:100%; top:0 }
+  .app-shell{ padding-left: 0 }
+  .main-wrap{ min-height:auto }
+}

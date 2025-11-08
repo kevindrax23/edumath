@@ -1,0 +1,150 @@
+:root {
+  --bg: #f5f6f7; /* fondo general */
+  --surface: #ffffff; /* tarjetas */
+  --muted: #6b7280; /* texto secundario */
+  --text: #0f1216; /* texto principal */
+  --border: #e6e8eb; /* bordes sutiles */
+  --shadow: 0 10px 30px rgba(15, 18, 22, 0.06);
+  --radius-lg: 16px;
+  --radius-sm: 10px;
+  --focus: #bfc3ca; /* enfoque gris */
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* NAV */
+.navbar {
+  background: var(--surface) !important;
+  box-shadow: var(--shadow);
+}
+.navbar .nav-link {
+  color: #3a3f45;
+}
+.navbar .nav-link.active {
+  font-weight: 600;
+}
+
+/* Tarjetas */
+.card {
+  border: 1px solid var(--border) !important;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius-lg) !important;
+}
+.card-lesson {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  border-radius: 1rem !important;
+  background: #fff;
+  box-shadow: 0 10px 25px rgba(15, 18, 22, 0.06);
+}
+.card-lesson:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(15, 18, 22, 0.08);
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.5rem;
+}
+
+/* Botones en gris moderno */
+.btn-primary {
+  background: #2f3237 !important;
+  border-color: #2f3237 !important;
+}
+.btn-primary:hover {
+  background: #16181c !important;
+  border-color: #16181c !important;
+}
+.btn-outline-dark {
+  border-color: #2f3237 !important;
+  color: #2f3237 !important;
+}
+.btn-outline-dark:hover {
+  background: #2f3237 !important;
+  color: #fff !important;
+}
+.btn-google {
+  background: #fff;
+  color: #202124;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.65rem 1rem;
+  box-shadow: var(--shadow);
+}
+.btn-google:hover {
+  filter: brightness(0.98);
+}
+.btn-google i {
+  font-size: 1.1rem;
+}
+
+/* Inputs */
+.form-control,
+.form-select,
+textarea {
+  border-radius: 12px !important;
+  border: 1px solid var(--border) !important;
+  background: #fff;
+}
+.form-control:focus,
+.form-select:focus,
+textarea:focus {
+  border-color: var(--focus) !important;
+  box-shadow: 0 0 0 0.2rem rgba(191, 195, 202, 0.25) !important;
+}
+
+/* Progreso */
+.progress {
+  border-radius: 999px;
+  background: #eceef0;
+}
+.progress-bar {
+  border-radius: 999px;
+  background: #2f3237;
+}
+
+/* Chips/Badges */
+.badge-level {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Contenedores suaves */
+.surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+/* Loader full-screen */
+.loader-full {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+}
+
+/* Buscador */
+.search-input {
+  border-radius: 999px !important;
+  padding-left: 2.5rem;
+}
+.search-icon {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+
+.sidebar { width: 240px; background: var(--surface); border-right: 1px solid var(--border); position: fixed; top: 0; bottom: 0; overflow-y: auto; box-shadow: var(--shadow); }
+.sidebar .nav-link { color: var(--muted); border-radius: 12px; padding: .6rem 1rem; transition: all .15s ease; }
+.sidebar .nav-link.active, .sidebar .nav-link:hover { background: #f0f1f3; color: var(--text); font-weight: 500; }
